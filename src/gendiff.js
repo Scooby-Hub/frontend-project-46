@@ -15,7 +15,7 @@ export const genDiff = (filepath1, filepath2) => {
   const commonFileJsonArr = [...fileJsonArr1, ...fileJsonArr2].sort().sort((a, b) => {
     if(a[0] === "timeout" && b[0] === "timeout") {
       if((a[1] - b[1])) return -1;
-      if(!(a[1] - b[1])) return 1;
+      // if(!(a[1] - b[1])) return 1;
     }
     return 0;
   });
@@ -39,22 +39,22 @@ export const genDiff = (filepath1, filepath2) => {
       else if(item[1] !== fileJson1[item[0]]) {
         return acc + "  + " + item[0] + ": " + item[1] + "\n";
       }
-      else if(item[1] !== fileJson2[item[0]]) {
-        return acc + "  - " + item[0] + ": " + item[1] + "\n";
-      }
+      // else if(item[1] !== fileJson2[item[0]]) {
+      return acc + "  - " + item[0] + ": " + item[1] + "\n";
+      // }
     }
     
     if(item[0] in fileJson1 && !(item[0] in fileJson2)) {
-      if(item[1] === fileJson1[item[0]]) {
+      // if(item[1] === fileJson1[item[0]]) {
         return acc + "  - " + item[0] + ": " + item[1] + "\n";
-      }
+      // }
     }
 
-    if(!(item[0] in fileJson1) && item[0] in fileJson2) {
-      if(item[1] === fileJson2[item[0]]) {
+    // if(!(item[0] in fileJson1) && item[0] in fileJson2) {
+      // if(item[1] === fileJson2[item[0]]) {
         return acc + "  + " + item[0] + ": " + item[1] + "\n";
-      }
-    }
+      // }
+    // }
     
   }, "{\n") + "}"
   return result1;
